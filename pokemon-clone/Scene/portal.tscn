@@ -1,0 +1,200 @@
+[gd_scene load_steps=12 format=3 uid="uid://ddrylnagm05a4"]
+
+[ext_resource type="Script" uid="uid://dm0bdo37if600" path="res://Scene/portal.gd" id="1_5qjjs"]
+[ext_resource type="PackedScene" uid="uid://vt73qx1wtgrx" path="res://Scene/nivel1.tscn" id="2_m52f8"]
+[ext_resource type="PackedScene" uid="uid://c8fr7y455b48e" path="res://Scene/nivel2.tscn" id="3_73fyg"]
+[ext_resource type="PackedScene" uid="uid://dfsl8431liy0k" path="res://Scene/peleta.tscn" id="4_1v8vd"]
+[ext_resource type="PackedScene" uid="uid://dxthjyakpvi14" path="res://Scene/ruta_1.tscn" id="5_73fyg"]
+[ext_resource type="PackedScene" uid="uid://dmhnnlibhh4rx" path="res://Scene/viridian.tscn" id="6_1v8vd"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ims7y"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vhbbb"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wb5gp"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vijgp"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1v8vd"]
+
+[node name="Portal" type="Node2D"]
+script = ExtResource("1_5qjjs")
+
+[node name="Nivel1" parent="." instance=ExtResource("2_m52f8")]
+
+[node name="Ordenador" type="Area2D" parent="Nivel1"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Nivel1/Ordenador"]
+position = Vector2(8, 24)
+scale = Vector2(0.5, 0.5)
+shape = SubResource("CircleShape2D_ims7y")
+
+[node name="Escalera" type="Area2D" parent="Nivel1"]
+position = Vector2(128, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Nivel1/Escalera"]
+position = Vector2(8, 24)
+scale = Vector2(0.5, 0.5)
+shape = SubResource("CircleShape2D_ims7y")
+
+[node name="Consola" type="Area2D" parent="Nivel1"]
+position = Vector2(64, 56)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Nivel1/Consola"]
+position = Vector2(6, 24)
+scale = Vector2(0.5, 0.5)
+shape = SubResource("CircleShape2D_ims7y")
+
+[node name="Nivel2" parent="." instance=ExtResource("3_73fyg")]
+position = Vector2(0, 256)
+
+[node name="SalidaCasa" type="Area2D" parent="Nivel2"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Nivel2/SalidaCasa"]
+position = Vector2(96, 146)
+scale = Vector2(1.4, 0.2)
+shape = SubResource("RectangleShape2D_vhbbb")
+
+[node name="ScubirCuarto" type="Area2D" parent="Nivel2"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Nivel2/ScubirCuarto"]
+position = Vector2(136, 24)
+scale = Vector2(0.5, 0.5)
+shape = SubResource("CircleShape2D_wb5gp")
+
+[node name="Paleta" parent="." instance=ExtResource("4_1v8vd")]
+position = Vector2(256, 128)
+
+[node name="MiCasa" type="Area2D" parent="Paleta"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Paleta/MiCasa"]
+position = Vector2(88, 80)
+scale = Vector2(0.5, 0.5)
+shape = SubResource("CircleShape2D_vijgp")
+
+[node name="CasaRival" type="Area2D" parent="Paleta"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Paleta/CasaRival"]
+position = Vector2(216, 80)
+scale = Vector2(0.5, 0.5)
+shape = SubResource("CircleShape2D_vijgp")
+
+[node name="Laboratorio" type="Area2D" parent="Paleta"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Paleta/Laboratorio"]
+position = Vector2(200, 176)
+scale = Vector2(0.5, 0.5)
+shape = SubResource("CircleShape2D_vijgp")
+
+[node name="CartelCasaRival" type="Area2D" parent="Paleta"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Paleta/CartelCasaRival"]
+position = Vector2(184, 96)
+scale = Vector2(0.5, 0.5)
+shape = SubResource("CircleShape2D_vijgp")
+
+[node name="PistaEntrenPaleta" type="Area2D" parent="Paleta"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Paleta/PistaEntrenPaleta"]
+position = Vector2(120, 160)
+scale = Vector2(0.5, 0.5)
+shape = SubResource("CircleShape2D_vijgp")
+
+[node name="CartelLab" type="Area2D" parent="Paleta"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Paleta/CartelLab"]
+position = Vector2(216, 224)
+scale = Vector2(0.5, 0.5)
+shape = SubResource("CircleShape2D_vijgp")
+
+[node name="CartelCasa" type="Area2D" parent="Paleta"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Paleta/CartelCasa"]
+position = Vector2(56, 96)
+scale = Vector2(0.5, 0.5)
+shape = SubResource("CircleShape2D_vijgp")
+
+[node name="Ruta1" parent="." instance=ExtResource("5_73fyg")]
+position = Vector2(256, -448)
+
+[node name="CartelPistaRuta1" type="Area2D" parent="Ruta1"]
+position = Vector2(0, 576)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ruta1/CartelPistaRuta1"]
+position = Vector2(152, -128)
+scale = Vector2(0.5, 0.5)
+shape = SubResource("CircleShape2D_vijgp")
+
+[node name="Viridian" parent="." instance=ExtResource("6_1v8vd")]
+position = Vector2(96, -1088)
+scale = Vector2(0.733853, 0.833467)
+
+[node name="CartelViridian" type="Area2D" parent="Viridian"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Viridian/CartelViridian"]
+position = Vector2(468.758, 643.096)
+scale = Vector2(0.5, 0.5)
+shape = SubResource("CircleShape2D_1v8vd")
+
+[node name="CartelViridian2" type="Area2D" parent="Viridian"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Viridian/CartelViridian2"]
+position = Vector2(381.548, 383.938)
+scale = Vector2(0.5, 0.5)
+shape = SubResource("CircleShape2D_1v8vd")
+
+[node name="CartelViridian3" type="Area2D" parent="Viridian"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Viridian/CartelViridian3"]
+position = Vector2(599.575, 172.772)
+scale = Vector2(0.5, 0.5)
+shape = SubResource("CircleShape2D_1v8vd")
+
+[node name="CartelViridian4" type="Area2D" parent="Viridian"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Viridian/CartelViridian4"]
+position = Vector2(425.153, 47.9923)
+scale = Vector2(0.5, 0.5)
+shape = SubResource("CircleShape2D_1v8vd")
+
+[node name="CentroPkmn" type="Area2D" parent="Viridian"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Viridian/CentroPkmn"]
+position = Vector2(512.364, 537.513)
+scale = Vector2(0.5, 0.5)
+shape = SubResource("CircleShape2D_1v8vd")
+
+[node name="TiendaPokemon" type="Area2D" parent="Viridian"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Viridian/TiendaPokemon"]
+position = Vector2(643.18, 412.734)
+scale = Vector2(0.5, 0.5)
+shape = SubResource("CircleShape2D_1v8vd")
+
+[node name="GimnasioVeridion" type="Area2D" parent="Viridian"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Viridian/GimnasioVeridion"]
+position = Vector2(708.588, 153.575)
+scale = Vector2(0.5, 0.5)
+shape = SubResource("CircleShape2D_1v8vd")
+
+[node name="Casa" type="Area2D" parent="Viridian"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Viridian/Casa"]
+position = Vector2(468.758, 201.568)
+scale = Vector2(0.5, 0.5)
+shape = SubResource("CircleShape2D_1v8vd")
+
+[node name="Casa2" type="Area2D" parent="Viridian"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Viridian/Casa2"]
+position = Vector2(468.758, 326.347)
+scale = Vector2(0.5, 0.5)
+shape = SubResource("CircleShape2D_1v8vd")
+
+[connection signal="body_entered" from="Nivel1/Ordenador" to="." method="_on_ordenador_body_entered"]
+[connection signal="body_entered" from="Nivel1/Escalera" to="." method="_on_escalera_body_entered"]
+[connection signal="body_entered" from="Nivel1/Consola" to="." method="_on_consola_body_entered"]
+[connection signal="body_entered" from="Nivel2/SalidaCasa" to="." method="_on_salida_casa_body_entered"]
+[connection signal="body_entered" from="Nivel2/ScubirCuarto" to="." method="_on_scubir_cuarto_body_entered"]
+[connection signal="body_entered" from="Paleta/MiCasa" to="." method="_on_mi_casa_body_entered"]

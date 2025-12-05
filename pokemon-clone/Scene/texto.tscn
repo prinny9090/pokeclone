@@ -1,0 +1,27 @@
+[gd_scene load_steps=3 format=3 uid="uid://cuu7w7dinej40"]
+
+[ext_resource type="Texture2D" uid="uid://q10y5mlyubo2" path="res://Assets/Sprites/TextBuble.png" id="1_31v6i"]
+[ext_resource type="FontFile" uid="uid://smd3abssqljg" path="res://Assets/Fonts/Retro Gaming.ttf" id="2_uaq84"]
+
+[node name="Texto" type="Node2D"]
+
+[node name="TextBuuble" type="CanvasLayer" parent="." groups=["Text"]]
+
+[node name="BkgTexto" type="Sprite2D" parent="TextBuuble"]
+visible = false
+texture_filter = 1
+position = Vector2(256, 425.25)
+scale = Vector2(3.148, 3.277)
+texture = ExtResource("1_31v6i")
+
+[node name="Texto" type="Label" parent="TextBuuble"]
+texture_filter = 1
+offset_left = 24.0
+offset_top = 360.0
+offset_right = 172.0
+offset_bottom = 395.0
+scale = Vector2(3.148, 3.277)
+theme_override_colors/font_color = Color(0.0176806, 0.00190798, 1.12806e-09, 1)
+theme_override_fonts/font = ExtResource("2_uaq84")
+theme_override_font_sizes/font_size = 10
+autowrap_mode = 2

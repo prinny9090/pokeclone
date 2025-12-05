@@ -1,0 +1,79 @@
+[gd_scene load_steps=8 format=3 uid="uid://1ad1mlcpq152"]
+
+[ext_resource type="PackedScene" uid="uid://c5rpxt2bbd1rb" path="res://Scene/player.tscn" id="2_sblpm"]
+[ext_resource type="PackedScene" uid="uid://cuu7w7dinej40" path="res://Scene/texto.tscn" id="3_nkq2e"]
+[ext_resource type="PackedScene" uid="uid://ddrylnagm05a4" path="res://Scene/portal.tscn" id="4_3amdw"]
+
+[sub_resource type="Animation" id="Animation_2wwxx"]
+resource_name = "FadeIn"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_1xcnr"]
+resource_name = "FadeOut"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_3amdw"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ow1sv"]
+_data = {
+&"FadeIn": SubResource("Animation_2wwxx"),
+&"FadeOut": SubResource("Animation_1xcnr"),
+&"RESET": SubResource("Animation_3amdw")
+}
+
+[node name="Principal" type="CanvasModulate"]
+position = Vector2(-1, 0)
+
+[node name="Marker2D" type="Marker2D" parent="."]
+position = Vector2(120, 32)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_ow1sv")
+}
+
+[node name="Mapa" type="Node2D" parent="."]
+
+[node name="Portal" parent="Mapa" instance=ExtResource("4_3amdw")]
+
+[node name="Player" parent="." instance=ExtResource("2_sblpm")]
+position = Vector2(70, 120)
+
+[node name="Texto" parent="." instance=ExtResource("3_nkq2e")]
